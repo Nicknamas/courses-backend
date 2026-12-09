@@ -1,26 +1,41 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateCohortDto } from './dto/create-cohort.dto.js';
 import { UpdateCohortDto } from './dto/update-cohort.dto.js';
+import { InjectModel } from '@nestjs/sequelize';
+import { Cohort } from './cohorts.model.js';
 
 @Injectable()
 export class CohortsService {
-  create(createCohortDto: CreateCohortDto) {
-    return 'This action adds a new cohort';
+  constructor(
+    @InjectModel(Cohort)
+    private readonly cohortModel: typeof Cohort
+  ) {}
+
+  public async create(dto: CreateCohortDto): Promise<Cohort> {
+    return await this.cohortModel.create({ ...dto })
   }
 
-  findAll() {
-    return `This action returns all cohorts`;
+  public async findAll(): Promise<Cohort[]> {
+    return await this.cohortModel.findAll()
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} cohort`;
+  public async findOne(id: string): Promise<Cohort> {
+    const cohort = await this.cohortModel.findByPk(id)
+    if (!cohort) {
+      throw new NotFoundException()
+    }
+    return cohort
   }
 
-  update(id: number, updateCohortDto: UpdateCohortDto) {
-    return `This action updates a #${id} cohort`;
+  public async update(id: string, dto: UpdateCohortDto): Promise<Cohort> {
+    const cohort = await this.findOne(id)
+
+    return cohort.update({ ...dto })
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cohort`;
+  public async remove(id: string): Promise<void> {
+    const cohort = await this.findOne(id)
+    await cohort.destroy()
+    return
   }
 }

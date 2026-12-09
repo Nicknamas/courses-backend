@@ -19,16 +19,16 @@ export class CohortsController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.cohortsService.findOne(+id);
+    return this.cohortsService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateCohortDto: UpdateCohortDto) {
-    return this.cohortsService.update(+id, updateCohortDto);
+    return this.cohortsService.update(id, updateCohortDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.cohortsService.remove(+id);
+    return this.cohortsService.remove(id);
   }
 }
