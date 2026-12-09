@@ -1,0 +1,8 @@
+name: "nest"
+services:
+  psql:
+    image: "postgres:19.0"
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - 5432:5432
