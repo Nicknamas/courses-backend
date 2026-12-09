@@ -6,6 +6,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { CohortsModule } from './cohorts/cohorts.module.js';
+import { LessonsModule } from './lessons/lessons.module.js';
 
 @Module({
   imports: [
@@ -26,7 +27,8 @@ import { CohortsModule } from './cohorts/cohorts.module.js';
     }),
     AuthModule,
     UsersModule,
-    CohortsModule
+    CohortsModule,
+    LessonsModule
   ],
   controllers: [AppController],
   providers: [AppService],
