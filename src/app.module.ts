@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
+import { CohortsModule } from './cohorts/cohorts.module.js';
 
 @Module({
   imports: [
@@ -24,7 +25,8 @@ import { UsersModule } from './users/users.module.js';
       }),
     }),
     AuthModule,
-    UsersModule
+    UsersModule,
+    CohortsModule
   ],
   controllers: [AppController],
   providers: [AppService],
