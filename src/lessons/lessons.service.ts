@@ -22,7 +22,7 @@ export class LessonsService {
   }
 
   public async findAll(): Promise<Lesson[]> {
-    return await this.lessonModel.findAll()
+    return await this.lessonModel.findAll({ attributes: { exclude: ['data'] }})
   }
 
   public async create(dto: CreateLessonDto): Promise<Lesson> {
