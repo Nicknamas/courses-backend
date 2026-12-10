@@ -1,8 +1,21 @@
 name: "nest"
 services:
-  psql:
+  app:
+    build:
+      context: .
+    ports:
+      - '8000:8000'
+    networks:
+      app_net:
+
+  postgres:
     image: "postgres:19.0"
     environment:
       POSTGRES_PASSWORD: password
     ports:
       - 5432:5432
+    networks:
+      app_net:
+
+networks:
+  app_net:
