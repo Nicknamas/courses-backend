@@ -19,6 +19,6 @@ export class Lesson extends Model {
   })
   declare cohort_id: string
 
-  @Column({ type: DataType.STRING, allowNull: false })
+  @Column({ type: DataType.TEXT, allowNull: false })
   declare data: string
 }
