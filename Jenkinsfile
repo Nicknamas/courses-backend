@@ -3,7 +3,9 @@ pipeline {
 
   stages {
     stage('Build and Up') {
-      sh 'docker compose up --build -d' 
+      steps {
+        sh 'docker compose up --build -d' 
+      }
     }
   }
 }
