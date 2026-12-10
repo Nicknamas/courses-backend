@@ -12,6 +12,7 @@ export class Cohort extends Model {
     type: DataType.UUID,
     allowNull: false,
     references: { model: 'courses' },
+    onDelete: 'CASCADE'
   })
   declare course_id: string
 
