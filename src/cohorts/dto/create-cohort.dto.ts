@@ -5,6 +5,9 @@ export class CreateCohortDto {
   @Min(0)
   number: number
 
+  @IsUUID()
+  course_id: string
+
   @IsInt()
   @Min(0)
   capacity: number
@@ -14,10 +17,10 @@ export class CreateCohortDto {
   enrolled: number
 
   @IsDateString()
-  start_date: Date
+  start_date: string
 
   @IsDateString()
-  end_date: Date
+  end_date: string
 
   @IsUUID()
   mentor_id: string

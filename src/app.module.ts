@@ -7,6 +7,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { CohortsModule } from './cohorts/cohorts.module.js';
 import { LessonsModule } from './lessons/lessons.module.js';
+import { CoursesModule } from './courses/courses.module.js'
+import { CategoriesModule } from './categories/categories.module.js'
 
 @Module({
   imports: [
@@ -28,7 +30,9 @@ import { LessonsModule } from './lessons/lessons.module.js';
     AuthModule,
     UsersModule,
     CohortsModule,
-    LessonsModule
+    LessonsModule,
+    CoursesModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

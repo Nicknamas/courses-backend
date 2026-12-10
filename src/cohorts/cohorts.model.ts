@@ -1,5 +1,4 @@
 import { Column, DataType, Model, Table } from "sequelize-typescript";
-import { User } from "../users/users.model.js";
 
 @Table({ tableName: 'cohorts' })
 export class Cohort extends Model {
@@ -8,6 +7,13 @@ export class Cohort extends Model {
 
   @Column({ type: DataType.INTEGER, allowNull: false })
   declare number: number
+
+  @Column({
+    type: DataType.UUID,
+    allowNull: false,
+    references: { model: 'courses' },
+  })
+  declare course_id: string
 
   @Column({ type: DataType.INTEGER, allowNull: false })
   declare capacity: number
@@ -24,7 +30,7 @@ export class Cohort extends Model {
   @Column({ 
     type: DataType.UUID, 
     allowNull: false, 
-    references: { model: User },
+    references: { model: 'users' },
   })
   declare mentor_id: string
 }
