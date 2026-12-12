@@ -7,7 +7,7 @@ services:
       - '8000:8000'
     networks:
       app_net:
-    env:
+    environment:
     - PORT=8000
     - DB_DIALECT=postgres
     - DB_HOST=postgres
