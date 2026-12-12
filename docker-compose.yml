@@ -7,6 +7,16 @@ services:
       - '8000:8000'
     networks:
       app_net:
+    env:
+    - PORT=8000
+    - DB_DIALECT=postgres
+    - DB_HOST=postgres
+    - DB_PORT=5432
+    - DB_USER=postgres
+    - DB_PASSWORD=password
+    - DB_NAME=postgres
+    - DATABASE_URL=postgresql://postgres:password@127.0.0.1:5432/postgres
+    - JWT_SECRET=never-use-in-production
 
   postgres:
     image: "postgres:19.0"
