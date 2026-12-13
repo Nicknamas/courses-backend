@@ -1,4 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { ApiOkResponse } from '@nestjs/swagger';
+import { LessonProgress } from './lesson-progress.model.js';
 import { LessonProgressService } from './lesson-progress.service.js';
 import { CreateLessonProgressDto } from './dto/create-lesson-progress.dto.js';
 import { UpdateLessonProgressDto } from './dto/update-lesson-progress.dto.js';
@@ -13,11 +15,13 @@ export class LessonProgressController {
   }
 
   @Get()
+  @ApiOkResponse({ type: [LessonProgress] })
   findAll() {
     return this.lessonProgressService.findAll();
   }
 
   @Get(':id')
+  @ApiOkResponse({ type: LessonProgress })
   findOne(@Param('id') id: string) {
     return this.lessonProgressService.findOne(id);
   }

@@ -1,4 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe } from '@nestjs/common'
+import { ApiOkResponse } from '@nestjs/swagger'
+import { Course } from './courses.model.js'
 import { CoursesService } from './courses.service.js'
 import { CreateCourseDto } from './dto/create-course.dto.js'
 import { UpdateCourseDto } from './dto/update-course.dto.js'
@@ -13,11 +15,13 @@ export class CoursesController {
   }
 
   @Get()
+  @ApiOkResponse({ type: [Course] })
   findAll() {
     return this.coursesService.findAll()
   }
 
   @Get(':id')
+  @ApiOkResponse({ type: Course })
   findOne(@Param('id', ParseUUIDPipe) id: string) {
     return this.coursesService.findOne(id)
   }
