@@ -1,6 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger"
 import { IsEnum, IsNotEmpty, IsUUID } from "class-validator"
-import { LessonStatus } from "../../common/enums/lesson-status.js"
+import { LessonStatus } from "../../common/enums/lesson-status.enum.js"
 
 export class CreateLessonProgressDto {
   @IsUUID()

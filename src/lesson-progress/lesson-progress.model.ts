@@ -1,6 +1,7 @@
-import { Column, DataType, Model } from "sequelize-typescript";
+import { Column, DataType, Model, Table } from "sequelize-typescript"
 import { LessonStatus } from "../common/enums/lesson-status.enum.js";
 
+@Table({ tableName: 'lesson_progress' })
 export class LessonProgress extends Model {
   @Column({ type: DataType.UUID, primaryKey: true, defaultValue: DataType.UUIDV4 })
   declare id: string
@@ -27,5 +28,5 @@ export class LessonProgress extends Model {
     type: DataType.ENUM(...Object.values(LessonStatus)),
     allowNull: false,
   })
-  status: LessonStatus
+  declare status: LessonStatus
 }
