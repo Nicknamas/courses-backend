@@ -1,26 +1,43 @@
-import { Injectable } from '@nestjs/common';
-import { CreateLessonProgressDto } from './dto/create-lesson_progress.dto.js';
-import { UpdateLessonProgressDto } from './dto/update-lesson_progress.dto.js';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreateLessonProgressDto } from './dto/create-lesson-progress.dto.js';
+import { UpdateLessonProgressDto } from './dto/update-lesson-progress.dto.js';
+import { InjectModel } from '@nestjs/sequelize';
+import { LessonProgress } from './lesson-progress.model.js';
 
 @Injectable()
 export class LessonProgressService {
-  create(createLessonProgressDto: CreateLessonProgressDto) {
-    return 'This action adds a new lessonProgress';
+  constructor(
+    @InjectModel(LessonProgress)
+    private readonly lessonProgress: typeof LessonProgress
+  ) {}
+
+  public async create(dto: CreateLessonProgressDto): Promise<LessonProgress> {
+    return await this.lessonProgress.create({ ...dto })
   }
 
-  findAll() {
-    return `This action returns all lessonProgress`;
+  public async findAll(): Promise<LessonProgress[]> {
+    return await this.lessonProgress.findAll()
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} lessonProgress`;
+  public async findOne(id: string): Promise<LessonProgress> {
+    const lessonProgress = await this.lessonProgress.findByPk(id)
+
+    if (!lessonProgress) {
+      throw new NotFoundException()
+    }
+
+    return lessonProgress
   }
 
-  update(id: number, updateLessonProgressDto: UpdateLessonProgressDto) {
-    return `This action updates a #${id} lessonProgress`;
+  public async update(id: string, dto: UpdateLessonProgressDto): Promise<LessonProgress> {
+    const lessonProgress = await this.findOne(id) 
+
+    return await lessonProgress.update({ ...dto })
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} lessonProgress`;
+  public async remove(id: string): Promise<void> {
+    const lessonProgress = await this.findOne(id)
+    await lessonProgress.destroy()
+    return 
   }
 }
