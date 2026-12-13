@@ -1,5 +1,5 @@
 pipeline {
-  agent { label 'master' }
+  agent { label 'jenkins-slave' }
 
   stages {
     stage('Build and Up') {
