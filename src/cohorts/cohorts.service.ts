@@ -15,8 +15,10 @@ export class CohortsService {
     return await this.cohortModel.create({ ...dto })
   }
 
-  public async findAll(): Promise<Cohort[]> {
-    return await this.cohortModel.findAll()
+  public async findAll(course_id?: string): Promise<Cohort[]> {
+    return await this.cohortModel.findAll({
+      where: course_id ? { course_id } : undefined
+    })
   }
 
   public async findOne(id: string): Promise<Cohort> {

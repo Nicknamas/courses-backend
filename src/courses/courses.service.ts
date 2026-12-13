@@ -14,8 +14,10 @@ export class CoursesService {
     return await this.courseModel.create({ ...dto })
   }
 
-  public async findAll(): Promise<Course[]> {
-    return await this.courseModel.findAll()
+  public async findAll(category_id?: string): Promise<Course[]> {
+    return await this.courseModel.findAll({
+      where: category_id ? { category_id } : undefined,
+    })
   }
 
   public async findOne(id: string): Promise<Course> {

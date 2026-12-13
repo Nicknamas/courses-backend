@@ -21,8 +21,11 @@ export class LessonsService {
     return lesson
   }
 
-  public async findAll(): Promise<Lesson[]> {
-    return await this.lessonModel.findAll({ attributes: { exclude: ['data'] }})
+  public async findAll(cohort_id?: string): Promise<Lesson[]> {
+    return await this.lessonModel.findAll({ 
+      attributes: { exclude: ['data'], },
+      where: cohort_id ? { cohort_id } : undefined
+    })
   }
 
   public async create(dto: CreateLessonDto): Promise<Lesson> {

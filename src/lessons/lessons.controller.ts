@@ -1,5 +1,5 @@
-import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
-import { ApiOkResponse, ApiParam } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
+import { ApiOkResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
 import { Lesson, LessonSummary } from './lessons.model.js';
 import { LessonsService } from './lessons.service.js';
 import { CreateLessonDto } from './dto/create-lesson.dto.js';
@@ -18,8 +18,9 @@ export class LessonsController {
 
   @Get()
   @ApiOkResponse({ type: [LessonSummary] })
-  public findAll() {
-    return this.lessonsService.findAll()
+  @ApiQuery({ name: 'cohortId', required: false, type: String })
+  public findAll(@Query('cohortId', new ParseUUIDPipe({ optional: true })) cohortId?: string) {
+    return this.lessonsService.findAll(cohortId)
   }
 
   @Get(':id')
