@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe } from '@nestjs/common'
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common'
 import { ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import { Cohort } from './cohorts.model.js';
 import { CohortsService } from './cohorts.service.js';
@@ -17,7 +17,7 @@ export class CohortsController {
   @Get()
   @ApiOkResponse({ type: [Cohort] })
   @ApiQuery({ name: 'courseId', required: false, type: String, })
-  findAll(@Param('courseId', new ParseUUIDPipe({ optional: true })) courseId?: string) {
+  findAll(@Query('courseId', new ParseUUIDPipe({ optional: true })) courseId?: string) {
     return this.cohortsService.findAll(courseId);
   }
 
