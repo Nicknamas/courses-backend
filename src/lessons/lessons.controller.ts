@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiParam, ApiQuery } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiQuery } from '@nestjs/swagger';
 import { Lesson, LessonSummary } from './lessons.model.js';
 import { LessonsService } from './lessons.service.js';
 import { CreateLessonDto } from './dto/create-lesson.dto.js';
@@ -12,6 +12,7 @@ export class LessonsController {
   ) {}
 
   @Post()
+  @ApiCreatedResponse({ type: Lesson })
   public create(@Body() dto: CreateLessonDto) {
     return this.lessonsService.create(dto)
   }
@@ -20,24 +21,25 @@ export class LessonsController {
   @ApiOkResponse({ type: [LessonSummary] })
   @ApiQuery({ name: 'cohortId', required: false, type: String })
   public findAll(@Query('cohortId', new ParseUUIDPipe({ optional: true })) cohortId?: string) {
-    return this.lessonsService.findAll(cohortId)
+    return this.lessonsService.findAll({ cohort_id: cohortId })
   }
 
   @Get(':id')
-  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
   @ApiOkResponse({ type: Lesson })
   public findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.lessonsService.findOne(id)
+    return this.lessonsService.findById(id)
   }
 
   @Patch(':id')
-  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
-  public update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateLessonDto) {
+  @ApiOkResponse({ type: Lesson })
+  public update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateLessonDto,
+  ) {
     return this.lessonsService.update(id, dto)
   }
 
   @Delete(':id')
-  @ApiParam({ name: 'id', schema: { type: 'string', format: 'uuid' } })
   public remove(@Param('id', ParseUUIDPipe) id: string) {
     return this.lessonsService.remove(id)
   }

@@ -28,6 +28,19 @@ export class Course extends Model {
   })
   declare category_id: string
 
+  @ApiProperty({ type: String, format: 'uuid', nullable: true })
+  @Column({
+    type: DataType.UUID,
+    allowNull: true,
+    references: { model: 'users' },
+    onDelete: 'SET NULL',
+  })
+  declare author_id: string | null
+
+  @ApiProperty({ type: Boolean })
+  @Column({ type: DataType.BOOLEAN, allowNull: false, defaultValue: false })
+  declare is_published: boolean
+
   @ApiProperty({ type: Date })
   declare createdAt: Date
 

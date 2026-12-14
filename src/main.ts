@@ -22,6 +22,7 @@ async function bootstrap() {
     .setTitle('API')
     .setDescription('API Description')
     .setVersion('1.0')
+    .addBearerAuth()
     .build()
 
   const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig)

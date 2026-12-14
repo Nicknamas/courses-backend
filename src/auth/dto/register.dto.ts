@@ -1,4 +1,8 @@
-import { IsNotEmpty, IsOptional, IsString, MinLength } from "class-validator"
+import { ApiProperty } from '@nestjs/swagger'
+import { IsIn, IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator'
+import { Role } from '../../common/enums/role.enums.js'
+
+const registrationRoles = [Role.USER, Role.AUTHOR] as const
 
 export class RegisterDto {
   @IsString()
@@ -20,4 +24,8 @@ export class RegisterDto {
   @IsOptional()
   @IsString()
   patronymic?: string;
+
+  @ApiProperty({ enum: [...registrationRoles] })
+  @IsIn(registrationRoles)
+  role: (typeof registrationRoles)[number]
 }

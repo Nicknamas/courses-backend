@@ -8,5 +8,6 @@ import { Cohort } from './cohorts.model.js';
   imports: [SequelizeModule.forFeature([Cohort])],
   controllers: [CohortsController],
   providers: [CohortsService],
+  exports: [CohortsService],
 })
 export class CohortsModule {}

@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common'
-import { ApiOkResponse, ApiQuery } from '@nestjs/swagger'
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseBoolPipe, ParseUUIDPipe, Query } from '@nestjs/common'
+import { ApiCreatedResponse, ApiOkResponse, ApiQuery } from '@nestjs/swagger'
 import { Course } from './courses.model.js'
 import { CoursesService } from './courses.service.js'
 import { CreateCourseDto } from './dto/create-course.dto.js'
@@ -10,26 +10,35 @@ export class CoursesController {
   constructor(private readonly coursesService: CoursesService) {}
 
   @Post()
-  create(@Body() createCourseDto: CreateCourseDto) {
-    return this.coursesService.create(createCourseDto)
+  @ApiCreatedResponse({ type: Course })
+  create(@Body() dto: CreateCourseDto) {
+    return this.coursesService.create(dto)
   }
 
   @Get()
   @ApiOkResponse({ type: [Course] })
   @ApiQuery({ name: 'categoryId', required: false, type: String })
-  findAll(@Query('categoryId', new ParseUUIDPipe({ optional: true })) categoryId?: string) {
-    return this.coursesService.findAll(categoryId)
+  @ApiQuery({ name: 'isPublished', required: false, type: Boolean })
+  findAll(
+    @Query('categoryId', new ParseUUIDPipe({ optional: true })) categoryId: string | undefined,
+    @Query('isPublished', new ParseBoolPipe({ optional: true })) isPublished: boolean | undefined,
+  ) {
+    return this.coursesService.findAll({ category_id: categoryId, is_published: isPublished })
   }
 
   @Get(':id')
   @ApiOkResponse({ type: Course })
   findOne(@Param('id', ParseUUIDPipe) id: string) {
-    return this.coursesService.findOne(id)
+    return this.coursesService.findById(id)
   }
 
   @Patch(':id')
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() updateCourseDto: UpdateCourseDto) {
-    return this.coursesService.update(id, updateCourseDto)
+  @ApiOkResponse({ type: Course })
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateCourseDto,
+  ) {
+    return this.coursesService.update(id, dto)
   }
 
   @Delete(':id')

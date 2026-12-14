@@ -14,7 +14,8 @@ export class LessonProgress extends Model {
     allowNull: false,
     references: {
       model: 'lessons',
-    }
+    },
+    onDelete: 'CASCADE',
   })
   declare lesson_id: string
 

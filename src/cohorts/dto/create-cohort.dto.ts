@@ -1,4 +1,5 @@
-import { IsDateString, IsInt, IsUUID, Min } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { IsBoolean, IsDateString, IsInt, IsUUID, Min } from 'class-validator';
 
 export class CreateCohortDto {
   @IsInt()
@@ -8,20 +9,21 @@ export class CreateCohortDto {
   @IsUUID()
   course_id: string
 
+  @ApiProperty({ type: String, format: 'uuid' })
+  @IsUUID()
+  mentor_id: string
+
   @IsInt()
   @Min(0)
   capacity: number
 
-  @IsInt()
-  @Min(0)
-  enrolled: number
-
-  @IsDateString()
+  @IsDateString({ strict: true, strictSeparator: true })
   start_date: string
 
-  @IsDateString()
+  @IsDateString({ strict: true, strictSeparator: true })
   end_date: string
 
-  @IsUUID()
-  mentor_id: string
+  @ApiProperty({ type: Boolean })
+  @IsBoolean()
+  is_published: boolean
 }

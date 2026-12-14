@@ -8,5 +8,6 @@ import { Course } from './courses.model.js'
   imports: [SequelizeModule.forFeature([Course])],
   controllers: [CoursesController],
   providers: [CoursesService],
+  exports: [CoursesService],
 })
 export class CoursesModule {}

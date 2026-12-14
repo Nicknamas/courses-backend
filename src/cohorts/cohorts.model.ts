@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Column, DataType, Model, Table } from "sequelize-typescript";
+import { Column, DataType, Model, Table } from 'sequelize-typescript';
 
 @Table({ tableName: 'cohorts' })
 export class Cohort extends Model {
@@ -20,12 +20,16 @@ export class Cohort extends Model {
   })
   declare course_id: string
 
+  @ApiProperty({ type: Boolean })
+  @Column({ type: DataType.BOOLEAN, allowNull: false, defaultValue: false })
+  declare is_published: boolean
+
   @ApiProperty({ type: 'integer' })
   @Column({ type: DataType.INTEGER, allowNull: false })
   declare capacity: number
 
   @ApiProperty({ type: 'integer' })
-  @Column({ type: DataType.INTEGER, allowNull: false })
+  @Column({ type: DataType.INTEGER, allowNull: false, defaultValue: 0 })
   declare enrolled: number
 
   @ApiProperty({ type: Date })
