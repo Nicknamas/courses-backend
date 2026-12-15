@@ -10,8 +10,8 @@ export class EnrollmentsService {
     private readonly enrollmentModel: typeof Enrollment,
   ) {}
 
-  public create(dto: CreateEnrollmentDto): Promise<Enrollment> {
-    return this.enrollmentModel.create({ ...dto })
+  public create({ cohort_id, userId }: CreateEnrollmentDto): Promise<Enrollment> {
+    return this.enrollmentModel.create({ cohort_id, learner_id: userId })
   }
 
   public findAll(learner_id?: string): Promise<Enrollment[]> {
