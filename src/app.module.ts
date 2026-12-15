@@ -10,6 +10,7 @@ import { LessonsModule } from './lessons/lessons.module.js';
 import { CoursesModule } from './courses/courses.module.js'
 import { CategoriesModule } from './categories/categories.module.js'
 import { LessonProgressModule } from './lesson-progress/lesson-progress.module.js';
+import { EnrollmentsModule } from './enrollments/enrollments.module.js';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { LessonProgressModule } from './lesson-progress/lesson-progress.module.j
     CoursesModule,
     CategoriesModule,
     LessonProgressModule,
+    EnrollmentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
