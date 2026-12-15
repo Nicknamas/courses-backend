@@ -16,7 +16,7 @@ services:
     - DB_USER=postgres
     - DB_PASSWORD=password
     - DB_NAME=postgres
-    - DATABASE_URL=postgresql://postgres:password@postgres:5432/postgres
+    - DATABASE_URL=postgresql://postgres:123@postgres:5432/postgres
     - JWT_SECRET=never-use-in-production
 
   postgres:
