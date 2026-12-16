@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ParseBoolPipe, Parse
 import { ApiCreatedResponse, ApiOkResponse, ApiQuery } from '@nestjs/swagger'
 import { Course } from './courses.model.js'
 import { CoursesService } from './courses.service.js'
+import { CourseCatalogDto, CourseCatalogQueryDto } from './dto/course-catalog.dto.js'
 import { CreateCourseDto } from './dto/create-course.dto.js'
 import { UpdateCourseDto } from './dto/update-course.dto.js'
 
@@ -24,6 +25,12 @@ export class CoursesController {
     @Query('isPublished', new ParseBoolPipe({ optional: true })) isPublished: boolean | undefined,
   ) {
     return this.coursesService.findAll({ category_id: categoryId, is_published: isPublished })
+  }
+
+  @Get('catalog')
+  @ApiOkResponse({ type: CourseCatalogDto })
+  findCatalog(@Query() query: CourseCatalogQueryDto) {
+    return this.coursesService.findCatalog(query)
   }
 
   @Get(':id')
