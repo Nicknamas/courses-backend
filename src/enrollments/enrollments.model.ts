@@ -1,7 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Column, DataType, Model, Table } from 'sequelize-typescript';
 
-@Table({ tableName: 'enrollments' })
+@Table({
+  tableName: 'enrollments',
+  indexes: [{ unique: true, fields: ['learner_id', 'cohort_id'] }],
+})
 export class Enrollment extends Model {
   @ApiProperty({ type: String, format: 'uuid' })
   @Column({ type: DataType.UUID, primaryKey: true, defaultValue: DataType.UUIDV4 })
