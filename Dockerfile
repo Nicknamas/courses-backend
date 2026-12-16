@@ -6,7 +6,7 @@ COPY package*.json ./
 
 RUN npm ci
 
-COPY ./tsconfig*.json .
+COPY ./nest-cli.json ./tsconfig*.json .
 COPY ./src ./src
 
 RUN npm run build
